@@ -1,0 +1,470 @@
+/* ======================================
+   RESET
+====================================== */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html,body{
+    width:100%;
+    height:100%;
+    overflow:hidden;
+    font-family:"Poppins",sans-serif;
+}
+
+/* ======================================
+   BACKGROUND
+====================================== */
+
+#background{
+    position:fixed;
+    inset:0;
+    overflow:hidden;
+    background:
+        radial-gradient(circle at top,#334b8f 0%,#172850 35%,#091327 70%,#02050d 100%);
+    z-index:-10;
+}
+
+/* ======================================
+   STARS
+====================================== */
+
+#stars{
+    position:absolute;
+    inset:0;
+}
+
+.star{
+    position:absolute;
+    width:2px;
+    height:2px;
+    background:white;
+    border-radius:50%;
+    box-shadow:
+        0 0 5px white,
+        0 0 12px white;
+    animation:twinkle 3s infinite;
+}
+
+/* ======================================
+   MOON
+====================================== */
+
+#moon{
+    position:absolute;
+    top:60px;
+    right:60px;
+    width:120px;
+    height:120px;
+    border-radius:50%;
+    background:#fff9d9;
+    box-shadow:
+        0 0 25px rgba(255,255,255,.9),
+        0 0 60px rgba(255,255,255,.5);
+    animation:moonFloat 8s ease-in-out infinite;
+}
+/* ======================================
+   SCENE
+====================================== */
+
+.scene{
+    position:absolute;
+    inset:0;
+
+    display:none;
+
+    justify-content:center;
+    align-items:center;
+
+    padding:30px;
+}
+
+.scene.active{
+    display:flex;
+}
+
+/* ======================================
+   BOX
+====================================== */
+
+.box{
+
+    width:90%;
+    max-width:700px;
+
+    text-align:center;
+
+    color:white;
+
+    animation:fadeUp 1s ease;
+}
+/* ======================================
+   TEXT
+====================================== */
+
+h1{
+
+    animation: glow 3s infinite alternate;
+
+    font-family:"Great Vibes",cursive;
+
+    font-size:72px;
+
+    margin-bottom:15px;
+
+    color:white;
+
+    text-shadow:
+
+        0 0 20px rgba(255,255,255,.5);
+
+}
+
+h2{
+
+    font-size:36px;
+
+    font-weight:600;
+
+    color:#ffd6ec;
+
+    margin-bottom:20px;
+
+}
+
+p{
+
+    font-size:20px;
+
+    line-height:1.8;
+
+}
+/* ======================================
+   COUNTDOWN
+====================================== */
+
+#countdown{
+
+    margin:35px 0;
+
+    font-size:34px;
+
+    font-weight:bold;
+
+    letter-spacing:3px;
+
+    color:#ffffff;
+
+    text-shadow:
+
+        0 0 10px white;
+
+}
+/* ======================================
+   BUTTON
+====================================== */
+
+button{
+
+    padding:15px 45px;
+
+    border:none;
+
+    border-radius:50px;
+
+    cursor:pointer;
+
+    font-size:18px;
+
+    font-weight:600;
+
+    color:white;
+
+    background:
+
+    linear-gradient(
+
+        45deg,
+
+        #ff5fa2,
+
+        #ff8fc7
+
+    );
+
+    transition:.3s;
+
+    display:none;
+
+}
+
+button:hover{
+
+    transform:scale(1.08);
+
+}
+/* ======================================
+   LETTER
+====================================== */
+
+#letterBox{
+
+    width:90%;
+
+    max-width:700px;
+
+    background:white;
+
+    color:#333;
+
+    padding:35px;
+
+    border-radius:20px;
+
+    box-shadow:
+
+        0 15px 40px rgba(0,0,0,.4);
+
+}
+
+#typingText{
+
+    margin-top:20px;
+
+    white-space:pre-line;
+
+    font-size:20px;
+
+    line-height:1.8;
+
+}
+/* ======================================
+   ANIMATION
+====================================== */
+
+@keyframes fadeUp{
+
+    from{
+
+        opacity:0;
+
+        transform:translateY(40px);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:translateY(0);
+
+    }
+
+}
+
+@keyframes twinkle{
+
+    0%,100%{
+
+        opacity:.2;
+
+        transform:scale(.8);
+
+    }
+
+    50%{
+
+        opacity:1;
+
+        transform:scale(1.5);
+
+    }
+
+}
+
+@keyframes moonFloat{
+
+    0%,100%{
+
+        transform:translateY(0);
+
+    }
+
+    50%{
+
+        transform:translateY(-10px);
+
+    }
+
+}
+/* ======================================
+   BALLOON
+====================================== */
+
+#balloons{
+
+    position:absolute;
+    inset:0;
+
+    overflow:hidden;
+
+    pointer-events:none;
+
+}
+
+.balloon{
+
+    position:absolute;
+
+    bottom:-150px;
+
+    border-radius:50% 50% 45% 45%;
+
+    animation:floatUp linear forwards;
+
+}
+
+.balloon::after{
+
+    content:"";
+
+    position:absolute;
+
+    width:2px;
+
+    height:70px;
+
+    background:white;
+
+    left:50%;
+
+    top:100%;
+
+}
+@keyframes floatUp{
+
+    0%{
+
+        transform:
+        translate(0,0)
+        rotate(-3deg);
+
+    }
+
+    50%{
+
+        transform:
+        translate(20px,-60vh)
+        rotate(3deg);
+
+    }
+
+    100%{
+
+        transform:
+        translate(-15px,-120vh)
+        rotate(-2deg);
+
+    }
+
+}
+
+/* ======================================
+   LETTER ANIMATION
+====================================== */
+
+#letterBox{
+
+    transform:scale(.3);
+
+    opacity:0;
+
+    transition:
+        .8s ease;
+
+}
+
+#letterBox.open{
+
+    transform:scale(1);
+
+    opacity:1;
+
+}
+@keyframes glow{
+
+    from{
+
+        text-shadow:
+
+            0 0 10px white,
+            0 0 20px white;
+
+    }
+
+    to{
+
+        text-shadow:
+
+            0 0 20px #ffd6ec,
+            0 0 40px #ff8fc7,
+            0 0 60px #ff5fa2;
+
+    }
+
+}
+/* ======================================
+   FIREWORKS
+====================================== */
+
+#fireworks{
+
+    position:absolute;
+    inset:0;
+    overflow:hidden;
+    pointer-events:none;
+
+}
+
+.spark{
+
+    position:absolute;
+
+    width:6px;
+    height:6px;
+
+    border-radius:50%;
+
+    background:white;
+
+}
+#fireworks{
+
+    position:fixed;
+    inset:0;
+
+    z-index:2;
+
+    pointer-events:none;
+
+}
+
+#balloons{
+
+    position:fixed;
+    inset:0;
+
+    z-index:3;
+
+    pointer-events:none;
+
+}
+
+.scene{
+
+    z-index:10;
+
+}
